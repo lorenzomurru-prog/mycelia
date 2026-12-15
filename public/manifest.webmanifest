@@ -1,0 +1,13 @@
+{
+  "name": "Mycelia",
+  "short_name": "Mycelia",
+  "description": "Suggerimenti per il riconoscimento dei funghi da fotografia.",
+  "lang": "it",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1B2A22",
+  "theme_color": "#1B2A22",
+  "icons": [{ "src": "brand/logo-mycelia.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

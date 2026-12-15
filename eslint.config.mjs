@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Strumenti Python e motore ONNX di terze parti:
+    "tools/**",
+    "public/ort/**",
   ]),
 ]);
 

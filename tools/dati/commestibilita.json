@@ -1,0 +1,190 @@
+{
+ "amanita phalloides": {
+  "c": "mortale",
+  "nota": "Responsabile della maggior parte degli avvelenamenti mortali. Sintomi tardivi (6-24 ore)."
+ },
+ "amanita verna": {
+  "c": "mortale",
+  "nota": "Amanita bianca primaverile, stesse tossine di A. phalloides."
+ },
+ "amanita virosa": {
+  "c": "mortale",
+  "nota": "Amanita bianca, stesse tossine di A. phalloides."
+ },
+ "galerina marginata": {
+  "c": "mortale",
+  "nota": "Contiene amatossine. Cresce su legno, confondibile con i chiodini."
+ },
+ "lepiota brunneoincarnata": {
+  "c": "mortale",
+  "nota": "Piccola lepiota con amatossine."
+ },
+ "lepiota cristata": {
+  "c": "tossico",
+  "nota": "Piccola lepiota tossica; tutte le lepiote di piccola taglia vanno scartate."
+ },
+ "cortinarius orellanus": {
+  "c": "mortale",
+  "nota": "Danno renale irreversibile, sintomi anche dopo molti giorni."
+ },
+ "cortinarius rubellus": {
+  "c": "mortale",
+  "nota": "Danno renale irreversibile, sintomi anche dopo molti giorni."
+ },
+ "gyromitra esculenta": {
+  "c": "mortale",
+  "nota": "Contiene giromitrina. Vietata la vendita in Italia."
+ },
+ "amanita muscaria": {
+  "c": "tossico",
+  "nota": "Sindrome neurotossica."
+ },
+ "amanita pantherina": {
+  "c": "tossico",
+  "nota": "Sindrome neurotossica grave."
+ },
+ "entoloma sinuatum": {
+  "c": "tossico",
+  "nota": "Gastroenterite grave. Confondibile con il prugnolo e con Clitocybe nebularis."
+ },
+ "omphalotus olearius": {
+  "c": "tossico",
+  "nota": "Gastroenterite. Confondibile con il gallinaccio; cresce su legno, spesso di olivo."
+ },
+ "rubroboletus satanas": {
+  "c": "tossico",
+  "nota": "Gastroenterite violenta, anche da cotto."
+ },
+ "boletus satanas": {
+  "c": "tossico",
+  "nota": "Gastroenterite violenta, anche da cotto."
+ },
+ "agaricus xanthodermus": {
+  "c": "tossico",
+  "nota": "Ingiallisce alla base del gambo, odore di inchiostro o fenolo."
+ },
+ "hypholoma fasciculare": {
+  "c": "tossico",
+  "nota": "Amaro e tossico. Confondibile con i chiodini."
+ },
+ "paxillus involutus": {
+  "c": "tossico",
+  "nota": "Può causare una grave reazione immunitaria, anche mortale, dopo consumi ripetuti."
+ },
+ "clitocybe dealbata": {
+  "c": "tossico",
+  "nota": "Sindrome muscarinica."
+ },
+ "clitocybe rivulosa": {
+  "c": "tossico",
+  "nota": "Sindrome muscarinica."
+ },
+ "inosperma erubescens": {
+  "c": "tossico",
+  "nota": "Sindrome muscarinica grave."
+ },
+ "inocybe erubescens": {
+  "c": "tossico",
+  "nota": "Sindrome muscarinica grave."
+ },
+ "tricholoma equestre": {
+  "c": "tossico",
+  "nota": "Casi di rabdomiolisi. Vietata la vendita in Italia."
+ },
+ "russula emetica": {
+  "c": "tossico",
+  "nota": "Acre, causa vomito."
+ },
+ "scleroderma citrinum": {
+  "c": "tossico",
+  "nota": "Gastroenterite. Confondibile con vesce e tartufi."
+ },
+ "armillaria mellea": {
+  "c": "commestibile_dopo_cottura",
+  "nota": "Tossico da crudo o poco cotto: prebollitura obbligatoria, scartando l'acqua."
+ },
+ "amanita rubescens": {
+  "c": "commestibile_dopo_cottura",
+  "nota": "Tossica da cruda. Confondibile con Amanita pantherina: solo per raccoglitori esperti."
+ },
+ "amanita vaginata": {
+  "c": "commestibile_dopo_cottura",
+  "nota": "Tossica da cruda. Rischio di confusione con Amanite mortali."
+ },
+ "neoboletus erythropus": {
+  "c": "commestibile_dopo_cottura",
+  "nota": "Tossico da crudo, richiede cottura prolungata."
+ },
+ "morchella esculenta": {
+  "c": "commestibile_dopo_cottura",
+  "nota": "Tossica da cruda, richiede cottura prolungata."
+ },
+ "morchella conica": {
+  "c": "commestibile_dopo_cottura",
+  "nota": "Tossica da cruda, richiede cottura prolungata."
+ },
+ "leccinum scabrum": {
+  "c": "commestibile_dopo_cottura",
+  "nota": "Richiede cottura completa."
+ },
+ "boletus edulis": {
+  "c": "commestibile",
+  "nota": "Porcino."
+ },
+ "boletus aereus": {
+  "c": "commestibile",
+  "nota": "Porcino nero."
+ },
+ "boletus pinophilus": {
+  "c": "commestibile",
+  "nota": "Porcino dei pini."
+ },
+ "boletus reticulatus": {
+  "c": "commestibile",
+  "nota": "Porcino estivo."
+ },
+ "cantharellus cibarius": {
+  "c": "commestibile",
+  "nota": "Gallinaccio o finferlo."
+ },
+ "amanita caesarea": {
+  "c": "commestibile",
+  "nota": "Ovolo buono. Da chiuso è confondibile con Amanite mortali: la raccolta degli ovoli chiusi è vietata."
+ },
+ "macrolepiota procera": {
+  "c": "commestibile",
+  "nota": "Mazza di tamburo. Attenzione alle lepiote di piccola taglia, mortali."
+ },
+ "pleurotus eryngii": {
+  "c": "commestibile",
+  "nota": "Cardoncello (antunna in Sardegna)."
+ },
+ "pleurotus ostreatus": {
+  "c": "commestibile",
+  "nota": "Gelone."
+ },
+ "lactarius deliciosus": {
+  "c": "commestibile",
+  "nota": "Sanguinello: latice arancione."
+ },
+ "craterellus cornucopioides": {
+  "c": "commestibile",
+  "nota": "Trombetta dei morti."
+ },
+ "hydnum repandum": {
+  "c": "commestibile",
+  "nota": "Steccherino dorato."
+ },
+ "agaricus campestris": {
+  "c": "commestibile",
+  "nota": "Prataiolo. Confondibile con Amanite bianche mortali e con Agaricus xanthodermus."
+ },
+ "calocybe gambosa": {
+  "c": "commestibile",
+  "nota": "Prugnolo. Confondibile con Entoloma sinuatum."
+ },
+ "coprinus comatus": {
+  "c": "commestibile",
+  "nota": "Solo esemplari giovani e ancora bianchi."
+ }
+}

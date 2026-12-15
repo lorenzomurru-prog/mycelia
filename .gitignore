@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# strumenti locali
+tools/.venv
+tools/work
+
+# sito statico generato
+/out/
