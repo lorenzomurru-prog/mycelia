@@ -1,9 +1,9 @@
-"""Costruisce public/data/specie.json unendo: classi FungiTastic, tabella curata, Wikidata, it.wikipedia, GBIF."""
+"""Costruisce public/data/specie-v2.json unendo: classi FungiTastic, tabella curata, Wikidata, it.wikipedia, GBIF."""
 import json, os, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 W = "tools/work"
-classi = json.load(open(f"{W}/classi_ft.json"))
+classi = json.load(open(f"{W}/classi_tutte.json" if os.path.exists(f"{W}/classi_tutte.json") else f"{W}/classi_ft.json"))
 wd = json.load(open(f"{W}/wikidata.json"))
 gbif = {int(k): v for k, v in json.load(open(f"{W}/gbif.json")).items()}
 tabella = json.load(open("tools/dati/commestibilita.json"))
@@ -53,7 +53,11 @@ def accorcia(t):
     return t[:fine]
 estr = {k: accorcia(v) for k, v in cache("estratti_it", estratti).items()}
 estr = {k: v for k, v in estr.items() if len(v) >= 40}
-NOMI = {"Boletus edulis": "Porcino", "Boletus pinophilus": "Porcino dei pini", "Boletus reticulatus": "Porcino estivo",
+NOMI = {"Amanita caesarea": "Ovolo buono", "Boletus aereus": "Porcino nero", "Pleurotus eryngii": "Cardoncello",
+        "Amanita ovoidea": "Farinaccio", "Amanita verna": "Tignosa di primavera", "Leccinellum lepidum": "Leccino",
+        "Cyclocybe cylindracea": "Pioppino", "Lactarius sanguifluus": "Sanguinello", "Chlorophyllum molybdites": "Falsa mazza di tamburo",
+        "Cortinarius orellanus": "Cortinario orellano", "Butyriboletus regius": "Boleto reale",
+        "Boletus edulis": "Porcino", "Boletus pinophilus": "Porcino dei pini", "Boletus reticulatus": "Porcino estivo",
         "Amanita phalloides": "Tignosa verdognola", "Amanita virosa": "Tignosa bianca", "Amanita muscaria": "Ovolo malefico",
         "Amanita pantherina": "Tignosa bruna", "Amanita rubescens": "Tignosa vinata", "Amanita vaginata": "Bubbola",
         "Cantharellus cibarius": "Gallinaccio", "Macrolepiota procera": "Mazza di tamburo", "Armillaria mellea": "Chiodino",
@@ -179,11 +183,12 @@ for c in classi:
         e["mesi"] = [g["mesi"].get(str(m), 0) for m in range(1, 13)]; e["mesiFonte"] = "it"
     elif c.get("mesi"):
         e["mesi"] = [c["mesi"].get(str(m), 0) for m in range(1, 13)]; e["mesiFonte"] = "dk"
+    if c.get("aggiunta"): e["agg"] = 1
     out.append(e)
 
 os.makedirs("public/data", exist_ok=True)
-json.dump(out, open("public/data/specie.json", "w"), ensure_ascii=False, separators=(",", ":"))
-print(len(out), "schede;", os.path.getsize("public/data/specie.json") // 1024, "KB")
+json.dump(out, open("public/data/specie-v2.json", "w"), ensure_ascii=False, separators=(",", ":"))
+print(len(out), "schede;", os.path.getsize("public/data/specie-v2.json") // 1024, "KB")
 print("commestibilità per fonte:", stat)
 print("con nome italiano:", sum(1 for e in out if "it" in e), "| con descrizione:", sum(1 for e in out if "desc" in e),
       "| con segnalazioni in Italia:", sum(1 for e in out if e["nIt"] > 0))

@@ -19,7 +19,7 @@ Poi apri http://localhost:3000.
 - `app/page.tsx` — schermate: scatto guidato, domande, analisi, risultato
 - `lib/classificatore.ts` — riconoscimento nel browser (ONNX Runtime Web) e correttivi da substrato, ambiente e regione
 - `lib/confusioni.ts` — sosia pericolosi e specie non coperte dal modello
-- `public/models/` — modello di riconoscimento (2829 specie)
+- `public/models/` — modello di riconoscimento (2942 specie)
 - `public/data/specie.json` — schede delle specie
 - `public/sw.js` — funzionamento offline (attivo solo nell'app pubblicata)
 - `tools/` — script Python per rigenerare modello e schede

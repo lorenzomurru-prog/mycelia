@@ -49,3 +49,20 @@ Gli script sono in `tools/scripts/` e lavorano in `tools/work/` (non versionata)
 3. `wikidata.py`, `gbif.py` — raccolta dalle fonti aperte
 4. `schede.py` — unione in `public/data/specie.json`
 5. `prova.py` — prova del modello su osservazioni italiane di iNaturalist
+
+## Estensione sarda (dicembre 2026)
+
+Il modello FungiTastic nasce da dati danesi e non conosceva molte specie mediterranee. Sono state aggiunte 113 specie
+osservate in Sardegna (tra cui Amanita caesarea, A. ovoidea, A. verna, Boletus aereus, Pleurotus eryngii, Cortinarius orellanus).
+
+- **Foto**: iNaturalist, osservazioni "research grade", solo foto con licenza aperta (CC0, CC BY, CC BY-NC, CC BY-SA, CC BY-NC-SA).
+  Le foto servono solo per l'addestramento e non sono distribuite con l'app; autore e licenza di ognuna sono in `tools/work/foto.json`.
+- **Metodo**: il modello resta invariato; si addestrano solo le righe nuove dell'ultimo strato sulle "impronte" delle foto
+  (10.400 foto delle specie nuove da tutto il mondo tranne la Sardegna, 4.600 foto italiane di specie già note come confronto).
+- **Misura**: 2.842 osservazioni sarde mai usate per addestrare. Prima scelta giusta dal 37,6% al 51,5%; tra le prime tre dal 48,0% al 65,9%.
+  Sulle specie aggiunte: 76% / 91%. Sulle specie già note si perde qualcosa (dal 63,8% al 58,9%) perché alcune nuove specie somigliano alle vecchie.
+- **Limiti**: 538 osservazioni sarde (19%) riguardano specie ancora assenti, soprattutto russule, cortinari e specie dei cisti con
+  troppe poche foto pubbliche. Alcune specie aggiunte sono doppioni tassonomici di specie già presenti (es. Collybia nuda / Lepista nuda).
+- **Rigenerare**: `sarde.py` → `foto.py` → `impronte.py` → `addestra.py 0.01 10` → `esporta.py` → `estendi.py` → `schede.py`.
+
+Libri di riferimento per validare le schede (protetti da copyright, non copiati): R. Brotzu, *Funghi della Sardegna* (Il Maestrale, 1998).

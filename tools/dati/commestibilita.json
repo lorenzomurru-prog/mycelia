@@ -186,5 +186,73 @@
  "coprinus comatus": {
   "c": "commestibile",
   "nota": "Solo esemplari giovani e ancora bianchi."
+ },
+ "amanita ovoidea": {
+  "c": "non_commestibile",
+  "nota": "Farinaccio. Consumato per tradizione, ma si confonde con Amanita proxima (tossica per i reni) e con le amanite bianche mortali: da evitare."
+ },
+ "amanita proxima": {
+  "c": "tossico",
+  "nota": "Provoca insufficienza renale. Molto simile ad Amanita ovoidea, da cui si distingue per la volva ocra-aranciata."
+ },
+ "chlorophyllum molybdites": {
+  "c": "tossico",
+  "nota": "Falsa mazza di tamburo: lamelle e sporata verdastre a maturità. Gravi disturbi gastrointestinali."
+ },
+ "rubroboletus lupinus": {
+  "c": "tossico",
+  "nota": "Boleto a pori rossi: da scartare come tutti i boleti a pori rossi."
+ },
+ "rubroboletus rhodoxanthus": {
+  "c": "tossico",
+  "nota": "Boleto a pori rossi: da scartare come tutti i boleti a pori rossi."
+ },
+ "imperator luteocupreus": {
+  "c": "tossico",
+  "nota": "Boleto a pori rossi che vira al blu: da scartare."
+ },
+ "gymnopilus junonius": {
+  "c": "non_commestibile",
+  "nota": "Amarissimo; può contenere sostanze psicoattive."
+ },
+ "leccinellum lepidum": {
+  "c": "commestibile_dopo_cottura",
+  "nota": "Leccino della macchia, sotto leccio. Consumare ben cotto."
+ },
+ "leccinellum corsicum": {
+  "c": "commestibile_dopo_cottura",
+  "nota": "Leccino dei cisti. Consumare ben cotto."
+ },
+ "lactarius sanguifluus": {
+  "c": "commestibile",
+  "nota": "Sanguinello a latice rosso vinoso."
+ },
+ "lactarius vinosus": {
+  "c": "commestibile",
+  "nota": "Sanguinello a latice rosso vinoso."
+ },
+ "cyclocybe cylindracea": {
+  "c": "commestibile",
+  "nota": "Pioppino, cespitoso su legno di latifoglie."
+ },
+ "butyriboletus regius": {
+  "c": "commestibile",
+  "nota": "Boleto reale, raro: in molte zone è protetto."
+ },
+ "cantharellus alborufescens": {
+  "c": "commestibile",
+  "nota": "Gallinaccio pallido dei boschi mediterranei."
+ },
+ "saproamanita vittadinii": {
+  "c": "non_commestibile",
+  "nota": "Amanita bianca squamosa dei prati: da evitare per il rischio di confusione con amanite mortali."
+ },
+ "astraeus hygrometricus": {
+  "c": "non_commestibile",
+  "nota": "Coriaceo."
+ },
+ "pisolithus arhizus": {
+  "c": "non_commestibile",
+  "nota": "Coriaceo e polveroso."
  }
 }

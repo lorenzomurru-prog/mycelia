@@ -1,5 +1,5 @@
 /* Service worker di Mycelia: rende l'app utilizzabile senza rete dopo il primo avvio. */
-const VERSIONE = "mycelia-v1";
+const VERSIONE = "mycelia-v2";
 // Percorsi relativi alla cartella in cui vive l'app (es. /mycelia/ su GitHub Pages).
 const RADICE = new URL(self.registration.scope).pathname;
 const PESANTI = ["models/", "ort/", "data/", "brand/", "_next/static/"].map((p) => RADICE + p);

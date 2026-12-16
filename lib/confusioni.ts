@@ -17,6 +17,17 @@ const amaniteBianche: Sosia = {
   pericolosita: "mortale",
   motivo: "Interamente bianche, lamelle bianche che non scuriscono, volva a sacco alla base.",
 };
+const proxima: Sosia = {
+  nome: "Amanita proxima",
+  pericolosita: "tossico",
+  motivo: "Quasi identica al farinaccio ma con volva ocra-aranciata: provoca insufficienza renale.",
+};
+const molybdites: Sosia = {
+  nome: "Chlorophyllum molybdites",
+  nomeComune: "Falsa mazza di tamburo",
+  pericolosita: "tossico",
+  motivo: "Cresce in prati e giardini; lamelle e sporata diventano verdastre, gambo liscio senza zebrature.",
+};
 const galerina: Sosia = {
   nome: "Galerina marginata",
   pericolosita: "mortale",
@@ -151,18 +162,22 @@ export const CONFUSIONI: Record<string, Sosia[]> = {
   Psathyrella: [galerina],
   // Specie
   "Amanita caesarea": [muscaria, phalloides],
+  "Amanita ovoidea": [proxima, amaniteBianche],
+  "Chlorophyllum molybdites": [piccoleLepiote],
+  "Macrolepiota procera": [molybdites, piccoleLepiote, phalloides],
+  "Pleurotus eryngii": [olivo],
+  "Cyclocybe cylindracea": [galerina, falsoChiodino],
   "Amanita rubescens": [pantherina],
   "Amanita excelsa": [pantherina],
   "Amanita muscaria": [pantherina],
   "Tapinella atrotomentosa": [paxillus],
 };
 
-/** Specie importanti in Italia che il modello non conosce: avviso mostrato per genere. */
+/** Avvisi per genere su specie poco o per nulla coperte dal modello. */
 export const NON_COPERTE: Record<string, string> = {
   Amanita:
-    "Il modello non conosce Amanita caesarea (ovolo buono) né Amanita verna (mortale): se le somiglia, non fidarti del risultato.",
-  Boletus: "Il modello non conosce Boletus aereus (porcino nero), comune nei boschi mediterranei.",
-  Pleurotus: "Il modello non conosce Pleurotus eryngii (cardoncello).",
+    "Amanita caesarea, ovoidea, proxima e verna sono state aggiunte al modello con poche foto: tra le amanite il riconoscimento resta poco affidabile.",
   Cortinarius:
-    "Il modello non conosce Cortinarius orellanus (mortale): tutti i cortinari fulvo-aranciati vanno scartati.",
+    "I cortinari mediterranei sono coperti solo in parte e Cortinarius orellanus (mortale) è stato aggiunto con poche foto: tutti i cortinari fulvo-aranciati vanno scartati.",
+  Russula: "Molte russule della macchia e dei cisti non sono nel modello.",
 };

@@ -37,6 +37,8 @@ export type Specie = {
   hab?: [string, number][];
   /** segnalazioni GBIF in Italia */
   nIt: number;
+  /** 1 se la specie è stata aggiunta al modello con l'estensione sarda */
+  agg?: 1;
   /** segnalazioni GBIF per regione (nome regione -> conteggio) */
   reg?: Record<string, number>;
   /** segnalazioni per mese, 12 valori; da GBIF Italia se bastano, altrimenti dal dataset danese */
