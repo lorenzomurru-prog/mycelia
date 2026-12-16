@@ -20,11 +20,13 @@ const PASSI: { id: FotoId; titolo: string; guida: string; facoltativa?: boolean 
     id: "sotto",
     titolo: "Sotto il cappello",
     guida: "Capovolgi il fungo: servono lamelle, pori o aculei ben a fuoco.",
+    facoltativa: true,
   },
   {
     id: "profilo",
     titolo: "Il profilo intero",
     guida: "Di lato, dal cappello alla base, con il gambo tutto visibile.",
+    facoltativa: true,
   },
   {
     id: "base",
@@ -189,7 +191,7 @@ export default function Home() {
               className="h-64 w-64"
             />
             <p className="mt-2 max-w-[17rem] text-center text-lg leading-snug text-crema-2">
-              Quattro foto, due domande, e ti dico che fungo potrebbe essere. Gratis e anche senza rete.
+              Basta una foto per avere un suggerimento: più ne aggiungi, più è preciso. Gratis e anche senza rete.
             </p>
           </div>
           <button type="button" onClick={inizia} className={bottone}>
@@ -260,9 +262,21 @@ export default function Home() {
               </>
             ) : (
               corrente.facoltativa && (
-                <button type="button" onClick={avanti} disabled={!obbligatorieFatte} className={bottoneSecondario}>
-                  Salta, non posso estrarlo
-                </button>
+                <>
+                  <button type="button" onClick={avanti} disabled={!obbligatorieFatte} className={bottoneSecondario}>
+                    {corrente.id === "base" ? "Salta, non posso estrarlo" : "Salta questa foto"}
+                  </button>
+                  {passo < PASSI.length - 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setFase("domande")}
+                      disabled={!obbligatorieFatte}
+                      className="w-full py-2 text-center text-sm text-crema-2 underline underline-offset-4"
+                    >
+                      Non ho altre foto, vai al risultato
+                    </button>
+                  )}
+                </>
               )
             )}
           </div>

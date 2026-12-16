@@ -195,6 +195,8 @@ export async function analizza(
   const pTop = pesata[primo.indice];
   let livello: Analisi["livello"] = pTop >= 0.75 ? "alta" : pTop >= 0.45 ? "media" : "bassa";
   if (livello === "alta" && foto.length > 1 && fotoConcordi < Math.ceil(foto.length / 2)) livello = "media";
+  // con una sola foto non si dichiara mai affidabilità alta
+  if (livello === "alta" && foto.length === 1) livello = "media";
 
   // Sosia pericolosi: confusioni note per specie o genere, più le specie tossiche tra le ipotesi scartate.
   const sosia: Sosia[] = [];
@@ -223,6 +225,11 @@ export async function analizza(
   const avvisi: string[] = [];
   const generi = new Set(candidati.map((c) => c.specie.s.split(" ")[0]));
   for (const g of generi) if (NON_COPERTE[g]) avvisi.push(NON_COPERTE[g]);
+  if (foto.length === 1) {
+    avvisi.unshift(
+      "Hai usato una sola foto: il risultato è meno affidabile. Aggiungi il sotto del cappello, il profilo e la base del gambo per migliorarlo.",
+    );
+  }
   if (foto.length > 1 && fotoConcordi < foto.length) {
     avvisi.push(
       `Solo ${fotoConcordi} foto su ${foto.length} indicano da sole il primo candidato: le altre puntano a specie diverse.`,
