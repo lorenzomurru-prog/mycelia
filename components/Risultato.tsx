@@ -216,7 +216,7 @@ export function Risultato({ analisi, onNuova }: { analisi: Analisi; onNuova: () 
               : `L'ipotesi più vicina è ${primo.specie.s}, con poca sicurezza.`}
         </p>
         <p className="mt-2 text-sm leading-snug text-crema-2">
-          Il riconoscimento confronta le foto con 2942 specie. Sbaglia anche quando è molto sicuro:
+          Il riconoscimento confronta le foto con 2973 specie. Sbaglia anche quando è molto sicuro:
           controlla sempre i caratteri nella scheda.
         </p>
       </header>

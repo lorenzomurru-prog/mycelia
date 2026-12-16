@@ -3,8 +3,8 @@ import { BASE } from "./base";
 import { CONFUSIONI, NON_COPERTE } from "./confusioni";
 
 const LATO = 384;
-const MODELLO = `${BASE}/models/mycelia-b3-sarda.onnx`;
-const SCHEDE = `${BASE}/data/specie-v2.json`;
+const MODELLO = `${BASE}/models/mycelia-b3-colab.onnx`;
+const SCHEDE = `${BASE}/data/specie-v3.json`;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 let sessione: Promise<any> | null = null;
@@ -160,7 +160,7 @@ export async function analizza(
       const q = quota(sp.hab, HABITAT[contesto.alberi] ?? []);
       if (q !== null) w *= 0.5 + q;
     }
-    if (sp.agg) note.push("Specie aggiunta per la Sardegna con poche foto di esempio: riconoscimento meno affidabile");
+    if (sp.agg) note.push("Specie aggiunta per la Sardegna, imparata da meno foto delle altre");
     if (sp.nIt === 0) {
       w *= 0.5;
       note.push("Nessuna segnalazione in Italia su GBIF");

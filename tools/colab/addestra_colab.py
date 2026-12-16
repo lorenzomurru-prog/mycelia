@@ -274,7 +274,7 @@ def main():
     m = m.cpu().float().eval()
     onnx_f = os.path.join(a.uscita, "mycelia-b3-colab.onnx")
     x = torch.randn(1, 3, LATO, LATO)
-    torch.onnx.export(m, x, onnx_f, input_names=["immagine"], output_names=["logit"], opset_version=17,
+    torch.onnx.export(m, x, onnx_f, input_names=["immagine"], output_names=["logit"], opset_version=17, dynamo=False,
                       dynamic_axes={"immagine": {0: "n"}, "logit": {0: "n"}})
     import onnxruntime as ort
     d = float(np.abs(ort.InferenceSession(onnx_f, providers=["CPUExecutionProvider"]).run(None, {"immagine": x.numpy()})[0] - m(x).detach().numpy()).max())

@@ -176,8 +176,8 @@ export const CONFUSIONI: Record<string, Sosia[]> = {
 /** Avvisi per genere su specie poco o per nulla coperte dal modello. */
 export const NON_COPERTE: Record<string, string> = {
   Amanita:
-    "Amanita caesarea, ovoidea, proxima e verna sono state aggiunte al modello con poche foto: tra le amanite il riconoscimento resta poco affidabile.",
+    "Amanita caesarea, ovoidea, proxima e verna sono state aggiunte al modello con meno foto delle altre specie: tra le amanite uno scambio può essere mortale e il riconoscimento da foto non basta.",
   Cortinarius:
-    "I cortinari mediterranei sono coperti solo in parte e Cortinarius orellanus (mortale) è stato aggiunto con poche foto: tutti i cortinari fulvo-aranciati vanno scartati.",
+    "I cortinari mediterranei sono coperti solo in parte e Cortinarius orellanus (mortale) è stato aggiunto con meno foto delle altre specie: tutti i cortinari fulvo-aranciati vanno scartati.",
   Russula: "Molte russule della macchia e dei cisti non sono nel modello.",
 };

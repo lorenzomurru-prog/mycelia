@@ -1,4 +1,4 @@
-"""Costruisce public/data/specie-v2.json unendo: classi FungiTastic, tabella curata, Wikidata, it.wikipedia, GBIF."""
+"""Costruisce public/data/specie-v3.json unendo: classi FungiTastic, tabella curata, Wikidata, it.wikipedia, GBIF."""
 import json, os, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -187,8 +187,8 @@ for c in classi:
     out.append(e)
 
 os.makedirs("public/data", exist_ok=True)
-json.dump(out, open("public/data/specie-v2.json", "w"), ensure_ascii=False, separators=(",", ":"))
-print(len(out), "schede;", os.path.getsize("public/data/specie-v2.json") // 1024, "KB")
+json.dump(out, open("public/data/specie-v3.json", "w"), ensure_ascii=False, separators=(",", ":"))
+print(len(out), "schede;", os.path.getsize("public/data/specie-v3.json") // 1024, "KB")
 print("commestibilità per fonte:", stat)
 print("con nome italiano:", sum(1 for e in out if "it" in e), "| con descrizione:", sum(1 for e in out if "desc" in e),
       "| con segnalazioni in Italia:", sum(1 for e in out if e["nIt"] > 0))

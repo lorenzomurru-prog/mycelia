@@ -52,17 +52,20 @@ Gli script sono in `tools/scripts/` e lavorano in `tools/work/` (non versionata)
 
 ## Estensione sarda (dicembre 2026)
 
-Il modello FungiTastic nasce da dati danesi e non conosceva molte specie mediterranee. Sono state aggiunte 113 specie
-osservate in Sardegna (tra cui Amanita caesarea, A. ovoidea, A. verna, Boletus aereus, Pleurotus eryngii, Cortinarius orellanus).
+Il modello FungiTastic nasce da dati danesi e non conosceva molte specie mediterranee. È stato riaddestrato per intero sulle
+specie osservate in Sardegna, con 144 specie aggiunte (tra cui Amanita caesarea, A. ovoidea, A. proxima, Boletus aereus,
+Pleurotus eryngii): in tutto 2973 specie.
 
 - **Foto**: iNaturalist, osservazioni "research grade", solo foto con licenza aperta (CC0, CC BY, CC BY-NC, CC BY-SA, CC BY-NC-SA).
-  Le foto servono solo per l'addestramento e non sono distribuite con l'app; autore e licenza di ognuna sono in `tools/work/foto.json`.
-- **Metodo**: il modello resta invariato; si addestrano solo le righe nuove dell'ultimo strato sulle "impronte" delle foto
-  (10.400 foto delle specie nuove da tutto il mondo tranne la Sardegna, 4.600 foto italiane di specie già note come confronto).
-- **Misura**: 2.842 osservazioni sarde mai usate per addestrare. Prima scelta giusta dal 37,6% al 51,5%; tra le prime tre dal 48,0% al 65,9%.
-  Sulle specie aggiunte: 76% / 91%. Sulle specie già note si perde qualcosa (dal 63,8% al 58,9%) perché alcune nuove specie somigliano alle vecchie.
-- **Limiti**: 538 osservazioni sarde (19%) riguardano specie ancora assenti, soprattutto russule, cortinari e specie dei cisti con
-  troppe poche foto pubbliche. Alcune specie aggiunte sono doppioni tassonomici di specie già presenti (es. Collybia nuda / Lepista nuda).
-- **Rigenerare**: `sarde.py` → `foto.py` → `impronte.py` → `addestra.py 0.01 10` → `esporta.py` → `estendi.py` → `schede.py`.
+  Le foto servono solo per l'addestramento e non sono distribuite con l'app; autore e licenza di ognuna sono in `tools/colab/foto.csv.gz`.
+- **Metodo**: riaddestramento di tutta la rete per 4 epoche su 91.000 foto di 701 specie sarde (fino a 200 per specie, da tutto
+  il mondo tranne la Sardegna). Il modello originale fa da insegnante (distillazione) per non perdere le specie senza foto nuove.
+  Eseguito su Google Colab (GPU T4) con `tools/colab/mycelia_sardegna.ipynb`.
+- **Misura**: 2.842 osservazioni sarde mai usate per addestrare. Prima scelta giusta dal 36,6% al 60,0%; tra le prime tre dal 46,5% al 72,3%.
+  Sulle specie aggiunte: 75,9% / 93,2%. Sulle specie già note: dal 64,3% al 73,8% (prime tre dall'81,7% all'88,1%).
+- **Versione precedente**: una prima estensione addestrava solo l'ultimo strato (113 specie): 51,5% / 65,9% sulle stesse osservazioni.
+- **Limiti**: 549 osservazioni sarde (19%) riguardano specie ancora assenti, soprattutto russule, cortinari e specie dei cisti con
+  meno di 20 foto pubbliche. La misura riguarda foto di iNaturalist, non foto scattate con l'app.
+- **Rigenerare**: `tools/colab/elenco.py` → notebook Colab → `estendi.py` → `schede.py`.
 
 Libri di riferimento per validare le schede (protetti da copyright, non copiati): R. Brotzu, *Funghi della Sardegna* (Il Maestrale, 1998).
