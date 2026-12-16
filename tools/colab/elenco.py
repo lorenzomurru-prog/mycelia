@@ -4,7 +4,7 @@ Le osservazioni sarde restano fuori dall'addestramento e servono solo per la mis
 import csv, gzip, json, os, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 W = "tools/work/"; CACHE = W + "elenco_cache/"; os.makedirs(CACHE, exist_ok=True)
-SARDEGNA, ITALIA, MAX = 13071, 6973, 200
+SARDEGNA, ITALIA, MAX, PAGINE = 13071, 6973, 500, 2  # PAGINE: pagine in più (200 osservazioni l'una) oltre la prima
 LIC = "cc0,cc-by,cc-by-nc,cc-by-sa,cc-by-nc-sa"
 CAMPI = "(id:!t,taxon:(name:!t,rank:!t),photos:(id:!t,url:!t,license_code:!t,attribution:!t))"
 UA = {"User-Agent": "species-notes-builder/0.1 (local script)"}
@@ -32,9 +32,21 @@ def cerca(sp):
     if os.path.exists(f): return json.load(open(f))
     r = oss(taxon_id=sp[0], not_in_place=SARDEGNA, place_id=ITALIA) + oss(taxon_id=sp[0], not_in_place=SARDEGNA)
     json.dump(r, open(f, "w")); return r
+def cerca_tutto(sp):
+    """Prima pagina (Italia + mondo) e poi altre pagine dal mondo, andando indietro per id."""
+    r = cerca(sp)
+    for pag in range(2, 2 + PAGINE):
+        if not r: break
+        f = CACHE + "%d_p%d.json" % (sp[0], pag)
+        if os.path.exists(f): piu = json.load(open(f))
+        else:
+            piu = oss(taxon_id=sp[0], not_in_place=SARDEGNA, id_below=min(o["id"] for o in r)); json.dump(piu, open(f, "w"))
+        r = r + piu
+        if len(piu) < 200: break
+    return r
 righe = {}; per_classe = {}
 with ThreadPoolExecutor(1) as ex:
-    for i, (sp, ris) in enumerate(zip(specie, ex.map(cerca, specie))):
+    for i, (sp, ris) in enumerate(zip(specie, ex.map(cerca_tutto, specie))):
         visti = set()
         for o in ris:
             if o["id"] in visti or per_classe.get(sp[1], 0) >= MAX: continue

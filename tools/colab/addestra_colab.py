@@ -29,6 +29,7 @@ def argomenti():
     p.add_argument("--foto", default="foto")
     p.add_argument("--uscita", default="uscita")
     p.add_argument("--pesi", default="", help="pesi di partenza già scaricati (altrimenti li prende da Hugging Face)")
+    p.add_argument("--parti-da", default="", help="cartella di un addestramento precedente (stato.pt + classi_modello.json) da cui continuare")
     p.add_argument("--epoche", type=int, default=4)
     p.add_argument("--batch", type=int, default=32)
     p.add_argument("--lr", type=float, default=4e-5, help="passo per la rete; l'ultimo strato usa 10 volte tanto")
@@ -188,9 +189,22 @@ def main():
 
     stato = os.path.join(a.uscita, "stato.pt")
     ripresa = torch.load(stato, map_location="cpu", weights_only=True) if os.path.exists(stato) else None
-    if ripresa is None and N > N0:
+    da_iniziare = set(range(N0, N))
+    if ripresa is None and a.parti_da:
+        # continua da un addestramento precedente: stessa rete, righe dell'ultimo strato ritrovate per nome della specie
+        prima = torch.load(os.path.join(a.parti_da, "stato.pt"), map_location="cpu", weights_only=True)["modello"]
+        nomi = json.load(open(os.path.join(a.parti_da, "classi_modello.json")))["classi"]
+        Wp, bp = prima.pop("classifier.weight"), prima.pop("classifier.bias")
+        m.load_state_dict(prima, strict=False)
+        for k, n in enumerate(nomi):
+            if n in idx:
+                m.classifier.weight.data[idx[n]] = Wp[k].to(dev)
+                m.classifier.bias.data[idx[n]] = bp[k].to(dev)
+                da_iniziare.discard(idx[n])
+        print("continuo dall'addestramento precedente (%d specie ritrovate, %d da inizializzare)" % (len(nomi), len(da_iniziare)), flush=True)
+    if ripresa is None and da_iniziare:
         # righe nuove dell'ultimo strato: media delle impronte delle foto di ogni specie, alla scala delle righe esistenti
-        nuove = [r for r in tr if r["y"] >= N0]
+        nuove = [r for r in tr if r["y"] in da_iniziare]
         somma, conta = torch.zeros(N, W0.shape[1]), torch.zeros(N)
         m.eval()
         with torch.no_grad():
@@ -203,9 +217,10 @@ def main():
                     break
         medie = somma[N0:] / conta[N0:].clamp(min=1)[:, None]
         medie = medie / medie.norm(dim=1, keepdim=True).clamp(min=1e-6) * W0.norm(dim=1).mean()
-        m.classifier.weight.data[N0:] = medie.to(dev)
-        m.classifier.bias.data[N0:] = b0.mean()
-        print("ultimo strato inizializzato per %d specie nuove" % (N - N0), flush=True)
+        for i in sorted(da_iniziare):
+            m.classifier.weight.data[i] = medie[i - N0].to(dev)
+            m.classifier.bias.data[i] = b0.mean()
+        print("ultimo strato inizializzato per %d specie nuove" % len(da_iniziare), flush=True)
 
     testa = [q for n, q in m.named_parameters() if n.startswith("classifier.")]
     rete = [q for n, q in m.named_parameters() if not n.startswith("classifier.")]
@@ -274,8 +289,11 @@ def main():
     m = m.cpu().float().eval()
     onnx_f = os.path.join(a.uscita, "mycelia-b3-colab.onnx")
     x = torch.randn(1, 3, LATO, LATO)
-    torch.onnx.export(m, x, onnx_f, input_names=["immagine"], output_names=["logit"], opset_version=17, dynamo=False,
-                      dynamic_axes={"immagine": {0: "n"}, "logit": {0: "n"}})
+    arg = dict(input_names=["immagine"], output_names=["logit"], opset_version=17, dynamic_axes={"immagine": {0: "n"}, "logit": {0: "n"}})
+    try:
+        torch.onnx.export(m, x, onnx_f, dynamo=False, **arg)  # PyTorch recente: senza dynamo=False serve onnxscript
+    except TypeError:
+        torch.onnx.export(m, x, onnx_f, **arg)
     import onnxruntime as ort
     d = float(np.abs(ort.InferenceSession(onnx_f, providers=["CPUExecutionProvider"]).run(None, {"immagine": x.numpy()})[0] - m(x).detach().numpy()).max())
     print("modello esportato, differenza massima dall'originale: %.6f" % d, flush=True)
